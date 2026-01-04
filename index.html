@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rick Cake House</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;}
+body{background:#fff7f9;color:#333;text-align:center;}
+
+header{background:linear-gradient(135deg,#ff4d6d,#ff8fa3);color:#fff;padding:20px;}
+
+.price{
+background:#fff;
+margin:10px auto;
+padding:15px;
+max-width:320px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+section{padding:20px;}
+
+form{
+background:#fff;
+padding:20px;
+border-radius:15px;
+max-width:350px;
+margin:auto;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:30px;
+background:#25D366;
+color:white;
+cursor:pointer;
+font-size:1rem;
+}
+
+.admin-btn{
+position:fixed;
+top:10px;
+right:10px;
+background:#000;
+color:#fff;
+padding:6px 12px;
+border-radius:20px;
+font-size:12px;
+cursor:pointer;
+z-index:999;
+}
+
+.overlay{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,.6);
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+.box{
+background:#fff;
+padding:20px;
+border-radius:15px;
+width:90%;
+max-width:320px;
+}
+
+.close{color:#ff4d6d;margin-top:10px;cursor:pointer;}
+</style>
+</head>
+
+<body>
+
+<div class="admin-btn" onclick="openAdmin()">Admin</div>
+
+<header>
+<h1>🍰 Rick Cake House</h1>
+<p>Fresh • Eggless • Delicious</p>
+</header>
+
+<!-- PRICE LIST -->
+<section>
+<h2>💰 Price List</h2>
+<div class="price">Chocolate Cake – ₹<span id="p1"></span>/kg</div>
+<div class="price">Vanilla Cake – ₹<span id="p2"></span>/kg</div>
+<div class="price">Theme Cake – ₹<span id="p3"></span>/kg</div>
+</section>
+
+<!-- ORDER FORM -->
+<section>
+<h2>📝 Order Your Cake</h2>
+
+<form onsubmit="sendOrder();return false;">
+<input id="name" placeholder="Your Name" required>
+<input id="phone" placeholder="Mobile Number" required>
+
+<select id="cake">
+<option>Chocolate Cake</option>
+<option>Vanilla Cake</option>
+<option>Theme Cake</option>
+</select>
+
+<input type="date" id="date" required>
+
+<button type="submit">Order on WhatsApp</button>
+</form>
+</section>
+
+<!-- ADMIN PANEL -->
+<div class="overlay" id="adminPanel">
+
+<div class="box" id="loginBox">
+<h3>Admin Login</h3>
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<div class="close" onclick="closeAdmin()">Close</div>
+</div>
+
+<div class="box" id="editBox" style="display:none;">
+<h3>Edit Prices</h3>
+<input id="c1">
+<input id="c2">
+<input id="c3">
+<button onclick="savePrices()">Save</button>
+<div class="close" onclick="closeAdmin()">Close</div>
+</div>
+
+</div>
+
+<script>
+// DEFAULT PRICES
+if(!localStorage.p1){
+localStorage.p1=500;
+localStorage.p2=450;
+localStorage.p3=800;
+}
+
+// LOAD PRICES
+document.getElementById("p1").innerText=localStorage.p1;
+document.getElementById("p2").innerText=localStorage.p2;
+document.getElementById("p3").innerText=localStorage.p3;
+
+// CUSTOMER ORDER (CHANGE NUMBER)
+function sendOrder(){
+let msg =
+`Name: ${name.value}%0A`+
+`Phone: ${phone.value}%0A`+
+`Cake: ${cake.value}%0A`+
+`Delivery Date: ${date.value}`;
+
+window.open(
+`https://wa.me/919999999999?text=${msg}`
+);
+}
+
+// ADMIN
+function openAdmin(){
+document.getElementById("adminPanel").style.display="flex";
+}
+
+function closeAdmin(){
+document.getElementById("adminPanel").style.display="none";
+loginBox.style.display="block";
+editBox.style.display="none";
+}
+
+function login(){
+if(username.value==="1234" && password.value==="1234"){
+loginBox.style.display="none";
+editBox.style.display="block";
+c1.value=localStorage.p1;
+c2.value=localStorage.p2;
+c3.value=localStorage.p3;
+}else{
+alert("Wrong login");
+}
+}
+
+function savePrices(){
+localStorage.p1=c1.value;
+localStorage.p2=c2.value;
+localStorage.p3=c3.value;
+location.reload();
+}
+</script>
+
+</body>
+</html>
